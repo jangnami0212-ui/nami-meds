@@ -185,14 +185,30 @@ button{cursor:pointer}
 .meter i{display:block;height:100%;background:var(--graph);border-radius:99px}
 .logrow .n{font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
 .logrow .miss{grid-column:2/4;font-size:12px;color:var(--warn)}
+.logrow .sub{grid-column:2/4;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.meter.low i{background:var(--warn)}
+
+/* 급여: 끼니 카드의 먹은 양, 간식 줄 */
+.eat{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.eat .meter{flex:1 1 60px;min-width:60px;max-width:140px}
+.eat b{color:var(--fg)}
+.eat.low b{color:var(--warn)}
+.snack{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-height:48px}
+@media (hover:hover){button.snack:hover{border-color:var(--accent)}}
+.snack .t{font-size:13px;font-weight:700;color:var(--muted);flex:none;font-variant-numeric:tabular-nums}
+.snack .nm{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:700;font-size:15px}
+.snack .am{flex:none;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.slot-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px 2px}
+.slot-head h3{margin:0}
+.slot-head .btn{min-height:36px;padding:0 12px;font-size:13px}
 .petnote{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
 .petnote h3{margin:0 0 4px;font-size:13px;color:var(--faint);font-weight:500}
 .petnote p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
 
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--card) 94%,transparent);border-top:1px solid var(--line);
-  padding:6px max(16px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-.tabs-in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.tab{min-height:54px;border:0;background:transparent;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--faint);font-size:12px;font-weight:500}
+  padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+.tabs-in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.tab{min-height:54px;border:0;background:transparent;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--faint);font-size:12px;font-weight:500;white-space:nowrap;letter-spacing:-.02em;padding:0 2px;min-width:0}
 .tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tab[aria-current="page"]{color:var(--accent);background:var(--accent-soft);font-weight:700}
 
@@ -228,7 +244,7 @@ textarea.inp{min-height:76px;resize:vertical}
 .sheet-foot .right{display:flex;gap:8px;margin-left:auto}
 
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:50;background:var(--fg);color:var(--bg);border-radius:14px;padding:6px 6px 6px 16px;display:flex;align-items:center;gap:10px;font-size:14px;max-width:calc(100% - 32px);box-shadow:0 8px 24px rgba(0,0,0,.2)}
-.toast button{min-height:40px;border:0;border-radius:10px;padding:0 12px;background:transparent;color:var(--accent-soft);font-weight:700}
+.toast button{white-space:nowrap;flex:none;min-height:40px;border:0;border-radius:10px;padding:0 12px;background:transparent;color:var(--accent-soft);font-weight:700}
 .toast.plain{padding:12px 16px}
 
 a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
@@ -312,6 +328,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   <main>
     <section id="view-day"></section>
     <section id="view-meds" hidden></section>
+    <section id="view-food" hidden></section>
     <section id="view-log" hidden></section>
     <section id="view-sym" hidden></section>
   </main>
@@ -319,8 +336,9 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 
 <nav class="tabs" aria-label="화면 전환">
   <div class="tabs-in">
-    <button class="tab" data-view="day" aria-current="page"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="m9 15 2 2 4-4"/></svg>투약</button>
+    <button class="tab" data-view="day" aria-current="page"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="m9 15 2 2 4-4"/></svg>투약/급여</button>
     <button class="tab" data-view="meds"><svg viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="8" rx="4" transform="rotate(-35 12 12)"/><path d="m9.2 7.9 5.6 8.2"/></svg>약 관리</button>
+    <button class="tab" data-view="food"><svg viewBox="0 0 24 24"><path d="M3 12h18a9 8 0 0 1-18 0z"/><path d="M8 20.5h8"/><path d="M9.5 8.5c0-1.6 1.2-2 1.2-3.6M13.5 8.5c0-1.6 1.2-2 1.2-3.6"/></svg>음식</button>
     <button class="tab" data-view="log"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>기록</button>
     <button class="tab" data-view="sym"><svg viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.6"/></svg>증상</button>
   </div>
@@ -359,14 +377,17 @@ const EVERY = [[1,"매일"],[2,"2일마다"],[3,"3일마다"],[7,"주 1회"],[30
 const COLORS = ["mint","sky","peach","lilac","sun"];
 const SPECIES = {dog:"강아지", cat:"고양이", etc:"반려동물"};
 const WD = "일월화수목금토";
-const VIEWS = ["day","meds","log","sym"];
+const VIEWS = ["day","meds","food","log","sym"];
+const UNITS = ["g","ml","컵","개","스푼","봉"];
+const EATS = [[100,"다 먹음"],[75,"3/4"],[50,"절반"],[25,"조금"],[0,"안 먹음"]];
+const BOWL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M5 11.5c.7-3.1 3.6-5.3 7-5.3s6.3 2.2 7 5.3z"/><path class="a" d="M2.5 11.5h19a9.5 8.5 0 0 1-19 0z"/></svg>';
 const PILL = '<svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-35 12 12)"><path class="a" d="M7 7.5h5v9H7a4.5 4.5 0 0 1 0-9z"/><path class="b" d="M12 7.5h5a4.5 4.5 0 0 1 0 9h-5z"/></g></svg>';
 const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 
 const S = {
   mode: "loading", fs: null, base: null, myName: lsGet("nami-me") || "", readonly: false, slow: false, pushOn: false,
   meds: [], logs: {}, pet: {name:"나미", species:"dog", weight:"", note:""},
-  gotMeds: false, view: "day", day: null,
+  gotMeds: false, view: "day", day: null, foods: [],
 };
 
 /* ---------- 날짜 ---------- */
@@ -418,9 +439,46 @@ function dosesFor(k) {
   }
   return out.sort((a, b) => a.t.localeCompare(b.t) || a.m.name.localeCompare(b.m.name));
 }
+/* 급여: foods(음식) 일정 → 끼니. 기록은 같은 logs/<날짜>.entries 안에
+   끼니 "f:<음식id>@<시간>" = {s:"fed", pct(먹은 비율 %), amt(먹은 양), memo, by, at}
+   간식 "x:<id>" = {s:"snack", name, amt, unit, by, at} */
+const r1 = n => Math.round(n * 10) / 10;
+const amtTxt = (n, u) => `${r1(n)}${u || "g"}`;
+const eatLabel = p => p > 100 ? "더 먹음" : p >= 100 ? "다 먹음" : p >= 75 ? "3/4 먹음" : p >= 50 ? "절반 먹음" : p > 0 ? "조금 먹음" : "안 먹음";
+function mealsFor(k) {
+  const entries = S.logs[k]?.entries || {};
+  const out = [];
+  for (const f of S.foods) {
+    if (!dueOn(f, k)) continue;
+    for (const t of (f.times || [])) {
+      const key = "f:" + f.id + "@" + t;
+      out.push({ f, t, key, e: entries[key] || null, meal: true });
+    }
+  }
+  return out.sort((a, b) => a.t.localeCompare(b.t) || a.f.name.localeCompare(b.f.name));
+}
+function snacksFor(k) {
+  const entries = S.logs[k]?.entries || {};
+  return Object.entries(entries).filter(([key, e]) => key.startsWith("x:") && e && e.s === "snack")
+    .map(([key, e]) => ({key, e})).sort((a, b) => (a.e.at || "").localeCompare(b.e.at || ""));
+}
+const ateOf = m => m.e?.amt != null ? Number(m.e.amt) : (Number(m.f.amount) || 0) * (m.e?.pct || 0) / 100;
+// 하루 먹은 양: 기록한 끼니의 평균 비율, 단위별 '먹은 양/줄 양'
+function eatSum(k) {
+  const ms = mealsFor(k), rec = ms.filter(m => m.e && typeof m.e.pct === "number");
+  const by = {};
+  for (const m of ms) {
+    const u = m.f.unit || "g", v = (by[u] ||= {plan: 0, ate: 0});
+    v.plan += Number(m.f.amount) || 0;
+    if (m.e && typeof m.e.pct === "number") v.ate += ateOf(m);
+  }
+  const pct = rec.length ? Math.round(rec.reduce((a, m) => a + Math.min(m.e.pct, 200), 0) / rec.length) : null;
+  const txt = Object.entries(by).filter(([, v]) => v.plan > 0).map(([u, v]) => `${r1(v.ate)}/${amtTxt(v.plan, u)}`).join(" · ");
+  return {ms, rec, pct, txt, low: rec.filter(m => m.e.pct < 50)};
+}
 function doseState(d, k, today, now) {
-  if (d.e?.s === "given") return "given";
   if (d.e?.s === "skipped") return "skipped";
+  if (d.e) return "given";
   if (k < today) return "missed";
   if (k > today) return "later";
   const t = toMin(d.t);
@@ -429,7 +487,7 @@ function doseState(d, k, today, now) {
   return "later";
 }
 function dayStatus(k, today) {
-  const ds = dosesFor(k);
+  const ds = [...dosesFor(k), ...mealsFor(k)];
   if (!ds.length) return "none";
   const done = ds.filter(d => d.e).length;
   if (done === ds.length) return "done";
@@ -449,6 +507,7 @@ function render() {
   document.querySelector(`.tab[data-view="${S.view}"]`).setAttribute("aria-current", "page");
   if (S.view === "day") renderDay();
   else if (S.view === "meds") renderMeds();
+  else if (S.view === "food") renderFood();
   else if (S.view === "sym") renderSym();
   else renderLog();
 }
@@ -492,25 +551,35 @@ function renderDay() {
   ));
 
   if (S.mode === "loading" && !S.gotMeds) { root.append(h("div", {class:"empty"}, h("p", null, "약 목록을 불러오는 중이에요."))); return; }
-  if (!S.meds.length) {
+  if (!S.meds.length && !S.foods.length) {
     root.append(h("div", {class:"empty"},
-      h("h3", null, `${S.pet.name || "나미"}의 첫 약을 등록해 주세요`),
-      h("p", null, "약 이름, 먹일 시간, 기간을 넣으면 날마다 먹일 약이 여기에 시간순으로 나타나요. 가족 누구든 ‘먹였어요’를 누르면 모두에게 바로 보여요."),
-      !S.readonly && h("button", {class:"btn primary", onclick:() => openMedSheet(null)}, "약 등록하기")));
+      h("h3", null, `${S.pet.name || "나미"}의 약이나 밥을 등록해 주세요`),
+      h("p", null, "약은 먹일 시간·기간을, 밥은 줄 시간·한 번에 줄 양을 넣으면 날마다 챙길 것이 여기에 시간순으로 나타나요. 가족 누구든 기록하면 모두에게 바로 보여요."),
+      !S.readonly && h("div", {class:"btnrow", style:"justify-content:center;margin:0"},
+        h("button", {class:"btn primary", onclick:() => openMedSheet(null)}, "약 등록하기"),
+        h("button", {class:"btn ghost", onclick:() => openFoodSheet(null)}, "밥 등록하기"))));
     return;
   }
 
-  const ds = dosesFor(k);
+  const meds = dosesFor(k), meals = mealsFor(k);
+  const ds = [...meds, ...meals].sort((a, b) => a.t.localeCompare(b.t) || (a.meal ? 1 : 0) - (b.meal ? 1 : 0));
   const done = ds.filter(d => d.e).length;
   const states = ds.map(d => doseState(d, k, today, now));
   const late = states.filter(s => s === "late" || s === "missed").length;
   const title = k === today ? "오늘" : mdw(k);
+  const what = meals.length ? (meds.length ? "투약·급여" : "급여") : "투약";
+  const itemTxt = d => d.meal ? `${d.f.name}${d.f.amount ? " " + amtTxt(d.f.amount, d.f.unit) : ""}` : `${d.m.name} ${d.m.dose || ""}`.trim();
   let sub = "", subWarn = false;
-  if (!ds.length) sub = "이날은 먹일 약이 없어요.";
-  else if (done === ds.length) sub = `${k === today ? "오늘" : "이날"} 약을 모두 챙겼어요.`;
-  else if (late) { sub = k < today ? `기록 없는 투약 ${late}건` : `늦은 투약 ${late}건이 있어요`; subWarn = true; }
-  else if (k === today) { const nx = ds.find((d, i) => states[i] === "now" || states[i] === "later"); if (nx) sub = `다음 투약 ${nx.t} · ${nx.m.name} ${nx.m.dose || ""}`.trim(); }
-  else sub = "예정된 투약이에요.";
+  if (!ds.length) sub = "이날은 챙길 약·밥이 없어요.";
+  else if (done === ds.length) sub = `${k === today ? "오늘" : "이날"} ${what === "투약" ? "약을" : what + "를"} 모두 챙겼어요.`;
+  else if (late) { sub = k < today ? `기록 없는 ${what} ${late}건` : `늦은 ${what} ${late}건이 있어요`; subWarn = true; }
+  else if (k === today) { const nx = ds.find((d, i) => states[i] === "now" || states[i] === "later"); if (nx) sub = `다음 ${nx.meal ? "급여" : "투약"} ${nx.t} · ${itemTxt(nx)}`; }
+  else sub = what === "투약" ? "예정된 투약이에요." : `예정된 ${what}예요.`;
+  // 약·밥이 둘 다 있으면 나눠서, 밥이 있으면 먹은 양도 한 줄로
+  const eat = eatSum(k), parts = [];
+  if (meds.length && meals.length) parts.push(`약 ${meds.filter(d => d.e).length}/${meds.length}`, `밥 ${meals.filter(d => d.e).length}/${meals.length}`);
+  if (eat.txt && eat.rec.length) parts.push(`먹은 양 ${eat.txt}`);
+  else if (eat.pct != null) parts.push(`먹은 양 ${eat.pct}%`);
 
   const C = 2 * Math.PI * 30, pct = ds.length ? done / ds.length : 0;
   const ring = h("div", {class:"ring", "aria-hidden":"true", svg:
@@ -518,7 +587,8 @@ function renderDay() {
   ring.append(h("b", null, done, h("small", null, "/" + ds.length)));
   root.append(h("div", {class:"summary"}, ring,
     h("div", {style:"min-width:0"},
-      h("h2", null, ds.length ? `${title} 먹일 약 ${ds.length}번 중 ${done}번 챙김` : title),
+      h("h2", null, ds.length ? (what === "투약" ? `${title} 먹일 약 ${ds.length}번 중 ${done}번 챙김` : `${title} ${what} ${ds.length}번 중 ${done}번 챙김`) : title),
+      parts.length ? h("p", {class:"num"}, parts.join(" · ")) : null,
       sub && h("p", {class: subWarn ? "warn" : null}, sub))));
 
   const groups = {};
@@ -526,8 +596,61 @@ function renderDay() {
   for (const name of ["아침","점심","저녁","밤"]) {
     if (!groups[name]) continue;
     root.append(h("div", {class:"slot"}, h("h3", null, name),
-      h("div", {class:"stack"}, groups[name].map(([d, st]) => doseCard(d, st, k)))));
+      h("div", {class:"stack"}, groups[name].map(([d, st]) => d.meal ? mealCard(d, st, k) : doseCard(d, st, k)))));
   }
+
+  // 간식·더 먹은 것 (정해진 끼니 밖)
+  const sn = snacksFor(k), canSnack = !S.readonly && S.mode !== "loading" && k <= today;
+  if (sn.length || (canSnack && S.foods.length)) {
+    root.append(h("div", {class:"slot"},
+      h("div", {class:"slot-head"}, h("h3", null, "간식·더 먹은 것"),
+        canSnack && h("button", {class:"btn ghost", type:"button", onclick:() => openSnackSheet(k, null)}, "+ 간식 기록")),
+      sn.length ? h("div", {class:"stack"}, sn.map(x => snackRow(x, k, canSnack)))
+        : h("p", {class:"info", style:"margin:0 0 0 2px;font-size:13px"}, "끼니 밖에 준 간식이나 더 먹은 밥을 적어 두세요.")));
+  }
+}
+
+const MSTLABEL = {now:"줄 시간", late:"기록 전", missed:"기록 없음"};
+function mealCard(d, st, k) {
+  const f = d.f, plan = Number(f.amount) || 0, u = f.unit || "g";
+  const canAct = !S.readonly && S.mode !== "loading" && k <= todayKey();
+  let acts = null;
+  if (canAct) {
+    if (d.e) acts = h("div", {class:"acts"}, h("button", {class:"btn text", onclick:() => openEatSheet(k, d)}, "고치기"));
+    else acts = h("div", {class:"acts"},
+      h("button", {class:"btn primary", onclick:() => markMeal(k, d, 100)}, "다 먹음"),
+      h("button", {class:"btn text", onclick:() => openEatSheet(k, d)}, "먹은 양 입력"));
+  }
+  let rec = null;
+  if (d.e) {
+    const p = d.e.pct ?? 100, ate = ateOf(d);
+    const sameDay = keyOf(new Date(d.e.at)) === k;
+    const who = d.e.by ? (d.e.by === S.myName ? `${d.e.by}(나)` : d.e.by) : "";
+    rec = [
+      h("div", {class:"eat" + (p < 50 ? " low" : "")},
+        h("span", {class:"meter" + (p < 50 ? " low" : "")}, h("i", {style:`width:${Math.min(100, Math.max(p, 0))}%`})),
+        h("b", null, eatLabel(p)),
+        h("span", {class:"num"}, plan ? `${amtTxt(ate, u)} / ${amtTxt(plan, u)}` : `${p}%`)),
+      d.e.memo && h("div", {class:"memo"}, d.e.memo),
+      h("div", {class:"by"}, h("span", {svg: p > 0 ? CHECK : ""}),
+        `${who ? who + " · " : ""}${sameDay ? "" : md(keyOf(new Date(d.e.at))) + " "}${hhmm(d.e.at)}에 기록`)];
+  }
+  return h("article", {class:`dose st-${st} c-${f.color || "sun"}`},
+    h("div", {class:"pill", svg: BOWL}),
+    h("div", {class:"dose-main"},
+      h("div", {class:"dose-top"}, h("span", {class:"dose-time num"}, d.t), MSTLABEL[st] && h("span", {class:"tag " + st}, MSTLABEL[st])),
+      h("div", {class:"dose-name"}, f.name, plan ? h("span", {class:"dose-amt"}, amtTxt(plan, u)) : null),
+      !d.e && f.note && h("div", {class:"memo"}, f.note),
+      rec),
+    acts);
+}
+function snackRow(x, k, canAct) {
+  const e = x.e;
+  const who = e.by ? (e.by === S.myName ? `${e.by}(나)` : e.by) : "";
+  const kids = [h("span", {class:"t"}, hhmm(e.at)), h("span", {class:"nm"}, e.name || "간식"),
+    h("span", {class:"am"}, [e.amt != null && e.amt !== "" ? amtTxt(e.amt, e.unit) : "", who].filter(Boolean).join(" · "))];
+  return canAct ? h("button", {class:"snack", type:"button", onclick:() => openSnackSheet(k, x), "aria-label": `${e.name} 간식 기록 고치기`}, kids)
+    : h("div", {class:"snack"}, kids);
 }
 
 const STLABEL = {now:"지금 먹일 시간", late:"늦었어요", missed:"기록 없음", skipped:"건너뜀"};
@@ -722,6 +845,203 @@ function saveMed(id, data) {
 function deleteMed(id) { return fsWrite(deleteDoc(ref("meds", id))); }
 function savePet(data) { return fsWrite(setDoc(ref("meta", "pet"), data)); }
 
+/* ---------- 음식(급여) ---------- */
+const sortFoods = () => S.foods.sort((a, b) => (a.createdAt || "").localeCompare(b.createdAt || "") || a.name.localeCompare(b.name));
+function saveFood(id, data) {
+  const r = id ? ref("foods", id) : doc(collection(S.fs, S.base, "foods"));
+  return fsWrite(setDoc(r, data));
+}
+function deleteFood(id) { return fsWrite(deleteDoc(ref("foods", id))); }
+async function markMeal(k, d, pct, amt, memo) {
+  if (pct != null && !S.myName) { askName(() => markMeal(k, d, pct, amt, memo)); return; }
+  const prev = d.e;
+  const plan = Number(d.f.amount) || 0;
+  // 하위 칸이 합쳐지지 않게(merge) 모든 칸을 함께 쓴다
+  const entry = pct == null ? null : {s: "fed", pct, amt: amt != null ? amt : (plan ? r1(plan * pct / 100) : null),
+    memo: memo || "", by: S.myName || null, at: new Date().toISOString()};
+  await setEntry(k, d.key, entry);
+  toast(pct == null ? "기록을 취소했어요" : `${d.t} ${d.f.name} · ${eatLabel(pct)}`, () => setEntry(k, d.key, prev));
+}
+
+function foodCard(f, today, ended) {
+  const u = f.unit || "g";
+  return h("button", {class:`med c-${f.color || "sun"}${ended ? " ended" : ""}`, onclick:() => !S.readonly && openFoodSheet(f), "aria-label": `${f.name} 수정`, disabled: S.readonly ? true : null},
+    h("div", {class:"pill", svg: BOWL}),
+    h("div", {class:"dose-main"},
+      h("div", {class:"dose-name"}, f.name, f.amount ? h("span", {class:"dose-amt"}, `한 번 ${amtTxt(f.amount, u)}`) : null),
+      h("div", {class:"times"}, (f.times || []).map(t => h("span", null, t))),
+      h("div", {class:"sched"}, schedText(f, today) + (f.amount && (f.times || []).length > 1 ? ` · 하루 ${amtTxt(f.amount * f.times.length, u)}` : "")),
+      f.note && h("div", {class:"memo"}, f.note)));
+}
+function renderFood() {
+  const root = $("#view-food"); root.replaceChildren();
+  const today = todayKey();
+  root.append(h("div", {class:"sec-head"}, h("h2", null, "음식"),
+    !S.readonly && S.mode !== "loading" && h("button", {class:"btn primary", onclick:() => openFoodSheet(null)}, "+ 음식 추가")));
+  if (!S.foods.length) {
+    root.append(h("div", {class:"empty"}, h("h3", null, "등록된 음식이 없어요"),
+      h("p", null, "평소 먹는 사료·습식·처방식을 줄 시간과 한 번에 줄 양으로 넣어 두면, 투약/급여 화면에서 끼니마다 얼마나 먹었는지 기록할 수 있어요.")));
+    return;
+  }
+  // 요약: 오늘·지난 7일 평균 먹은 비율, 7일간 절반도 안 먹은 끼니
+  const t = eatSum(today);
+  let p7 = [], low7 = 0;
+  for (let i = 1; i <= 7; i++) { const e = eatSum(addDays(today, -i)); p7.push(...e.rec.map(m => Math.min(m.e.pct, 200))); low7 += e.low.length; }
+  const avg7 = p7.length ? Math.round(p7.reduce((a, b) => a + b, 0) / p7.length) : null;
+  root.append(h("div", {class:"stats"},
+    h("div", {class:"stat"}, h("b", null, t.pct != null ? t.pct + "%" : "–"), h("span", null, "오늘 먹은 양")),
+    h("div", {class:"stat"}, h("b", null, avg7 != null ? avg7 + "%" : "–"), h("span", null, "지난 7일 평균")),
+    h("div", {class:"stat"}, h("b", {style: low7 ? "color:var(--warn)" : null}, low7 + "번"), h("span", null, "7일간 절반 미만"))));
+
+  const active = S.foods.filter(f => !f.end || f.end >= today), ended = S.foods.filter(f => f.end && f.end < today);
+  if (active.length) root.append(h("p", {class:"sec-label"}, `주는 중 ${active.length}`), h("div", {class:"stack"}, active.map(f => foodCard(f, today, false))));
+
+  // 최근 14일 먹은 양
+  const rows = [];
+  for (let i = 0; i < 14; i++) {
+    const dk = addDays(today, -i), e = eatSum(dk), sn = snacksFor(dk);
+    if (!e.ms.length && !sn.length) continue;
+    const pd = parseKey(dk), low = e.pct != null && e.pct < 50;
+    const unrec = e.ms.filter(m => !m.e && (dk < today || toMin(m.t) + 60 < nowMin())).length;
+    const subBits = [e.rec.length && e.txt ? e.txt : "", `기록 ${e.rec.length}/${e.ms.length}끼`, sn.length ? `간식 ${sn.length}번` : "", unrec ? `기록 안 함 ${unrec}끼` : ""].filter(Boolean);
+    rows.push(h("button", {class:"logrow", onclick:() => { S.day = dk; go("day"); }, "aria-label": `${mdw(dk)} 급여 기록 보기`},
+      h("span", {class:"d num"}, `${pd.getMonth()+1}/${pd.getDate()}`, h("small", null, i === 0 ? "오늘" : i === 1 ? "어제" : WD[pd.getDay()] + "요일")),
+      h("span", {class:"meter" + (low ? " low" : "")}, h("i", {style:`width:${Math.min(100, e.pct || 0)}%`})),
+      h("span", {class:"n", style: low ? "color:var(--warn)" : null}, e.pct != null ? e.pct + "%" : "–"),
+      h("span", {class:"sub num"}, subBits.join(" · ")),
+      e.low.length ? h("span", {class:"miss"}, "적게 먹음: " + e.low.map(m => `${m.t} ${m.f.name} ${eatLabel(m.e.pct)}`).join(", ")) : null));
+  }
+  root.append(h("p", {class:"sec-label"}, "먹은 양 · 최근 14일"));
+  if (rows.length) root.append(h("div", {class:"stack"}, rows));
+  else root.append(h("div", {class:"empty"}, h("p", null, "아직 급여 기록이 없어요.")));
+  if (ended.length) root.append(h("p", {class:"sec-label"}, `끝난 음식 ${ended.length}`), h("div", {class:"stack"}, ended.map(f => foodCard(f, today, true))));
+}
+
+function openFoodSheet(f) {
+  const today = todayKey();
+  const st = f ? {...f, times:[...(f.times || [])]} :
+    {name:"", amount:"", unit:"g", times:["08:00","18:00"], every:1, start:today, end:null, note:"", color: ["sun","peach","sky","lilac","mint"][S.foods.length % 5]};
+  const err = h("p", {class:"err", role:"alert"});
+  const fName = h("input", {class:"inp", id:"f-food-name", value: st.name, placeholder:"예: 처방 사료, 습식 캔, 닭가슴살", maxlength:"40", autocomplete:"off"});
+  const fAmt = h("input", {class:"inp", id:"f-food-amt", type:"number", inputmode:"decimal", min:"0", step:"any", value: st.amount ?? "", placeholder:"예: 60"});
+  const fUnit = h("select", {class:"inp", id:"f-food-unit"}, UNITS.map(u => h("option", {value:u, selected: u === (st.unit || "g") ? true : null}, u)));
+  const chips = h("div", {class:"timechips"});
+  const drawTimes = () => { st.times = [...new Set(st.times)].sort(); chips.replaceChildren(...st.times.map(t => h("span", null, t, h("button", {type:"button", "aria-label": t + " 빼기", onclick:() => { st.times = st.times.filter(x => x !== t); drawTimes(); }}, "×")))); if (!st.times.length) chips.append(h("span", {style:"background:transparent;color:var(--faint);padding:6px 0;font-weight:500"}, "줄 시간을 하나 이상 넣어 주세요")); };
+  drawTimes();
+  const fTime = h("input", {class:"inp", type:"time", id:"f-food-time", value:"12:00"});
+  const fStart = h("input", {class:"inp", type:"date", id:"f-food-start", value: st.start});
+  const fEnd = h("input", {class:"inp", type:"date", id:"f-food-end", value: st.end || ""});
+  const fNote = h("textarea", {class:"inp", id:"f-food-note", placeholder:"예: 물에 불려서, 따뜻하게 데워 주기", maxlength:"200"}, st.note || "");
+  const sw = h("div", {class:"swatches", role:"group", "aria-label":"표시 색"});
+  const drawSw = () => sw.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === st.color ? "true" : "false"));
+  COLORS.forEach(c => sw.append(h("button", {type:"button", class:"c-" + c, "data-c": c, "aria-label": c, onclick:() => { st.color = c; drawSw(); }})));
+  drawSw();
+
+  const saveBtn = h("button", {class:"btn primary", type:"submit"}, f ? "저장" : "등록");
+  let armed = false;
+  const delBtn = f && h("button", {class:"btn danger", type:"button", onclick: async () => {
+    if (!armed) { armed = true; delBtn.classList.add("armed"); delBtn.textContent = "한 번 더 누르면 삭제"; return; }
+    delBtn.disabled = true;
+    try { await deleteFood(f.id); closeSheet(); toast(`${f.name}을(를) 삭제했어요`); } catch (e) { delBtn.disabled = false; writeFail(e); }
+  }}, "삭제");
+
+  const form = h("form", {onsubmit: async e => {
+    e.preventDefault();
+    const name = fName.value.trim();
+    if (!name) { err.textContent = "음식 이름을 넣어 주세요."; fName.focus(); return; }
+    const amount = fAmt.value === "" ? null : Number(fAmt.value);
+    if (amount != null && !(amount >= 0 && amount <= 10000)) { err.textContent = "한 번에 줄 양은 숫자로 넣어 주세요."; fAmt.focus(); return; }
+    if (!st.times.length) { err.textContent = "줄 시간을 하나 이상 넣어 주세요."; fTime.focus(); return; }
+    const start = fStart.value || today, end = fEnd.value || null;
+    if (end && end < start) { err.textContent = "끝나는 날이 시작일보다 빨라요."; fEnd.focus(); return; }
+    const data = {name, amount, unit: fUnit.value, times: st.times, every: 1, start, end, note: fNote.value.trim(), color: st.color,
+      createdAt: f?.createdAt || new Date().toISOString()};
+    saveBtn.disabled = true;
+    try { await saveFood(f?.id || null, data); closeSheet(); toast(f ? "저장했어요" : `${name}을(를) 등록했어요`); }
+    catch (er) { saveBtn.disabled = false; writeFail(er); }
+  }},
+    h("div", {class:"field"}, h("label", {for:"f-food-name"}, "음식 이름"), fName),
+    h("div", {class:"row2"},
+      h("div", {class:"field"}, h("label", {for:"f-food-amt"}, "한 번에 줄 양"), fAmt),
+      h("div", {class:"field"}, h("label", {for:"f-food-unit"}, "단위"), fUnit)),
+    h("div", {class:"field"}, h("label", {for:"f-food-time"}, "줄 시간"), chips,
+      h("div", {class:"addtime"}, fTime, h("button", {type:"button", class:"btn ghost", onclick:() => { if (fTime.value) { st.times.push(fTime.value); drawTimes(); err.textContent = ""; } }}, "시간 추가"))),
+    h("div", {class:"row2"},
+      h("div", {class:"field"}, h("label", {for:"f-food-start"}, "시작일"), fStart),
+      h("div", {class:"field"}, h("label", {for:"f-food-end"}, "끝나는 날 (비우면 계속)"), fEnd)),
+    h("div", {class:"field"}, h("label", {for:"f-food-note"}, "메모"), fNote),
+    h("div", {class:"field"}, h("span", {class:"lab"}, "표시 색"), sw),
+    err,
+    h("div", {class:"sheet-foot"}, delBtn || h("span"),
+      h("div", {class:"right"}, h("button", {class:"btn ghost", type:"button", onclick: closeSheet}, "닫기"), saveBtn)));
+  openSheet(f ? "음식 수정" : "음식 등록", form);
+}
+
+function openEatSheet(k, d) {
+  const f = d.f, plan = Number(f.amount) || 0, u = f.unit || "g";
+  let pct = d.e ? (d.e.pct ?? 100) : 100;
+  const err = h("p", {class:"err", role:"alert"});
+  const fAmt = h("input", {class:"inp", id:"f-eat-amt", type:"number", inputmode:"decimal", min:"0", step:"any",
+    value: d.e ? r1(ateOf(d)) : (plan || ""), placeholder: plan ? "" : "모르면 비워 두세요"});
+  const fMemo = h("textarea", {class:"inp", id:"f-eat-memo", placeholder:"예: 반쯤 남김, 먹고 토함, 손으로 먹여 줌", maxlength:"100"}, d.e?.memo || "");
+  const segEl = seg(EATS, pct, v => { pct = Number(v); if (plan) fAmt.value = r1(plan * pct / 100); err.textContent = ""; });
+  const drawSeg = () => segEl.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", Number(b.dataset.v) === pct ? "true" : "false"));
+  fAmt.addEventListener("input", () => { const v = parseFloat(fAmt.value); if (plan && isFinite(v) && v >= 0) { pct = Math.round(v / plan * 100); drawSeg(); } });
+  const saveBtn = h("button", {class:"btn primary", type:"submit"}, "저장");
+  const form = h("form", {onsubmit: async e => {
+    e.preventDefault();
+    let amt = fAmt.value === "" ? null : Number(fAmt.value);
+    if (amt != null && !(amt >= 0)) { err.textContent = "먹은 양은 숫자로 넣어 주세요."; fAmt.focus(); return; }
+    if (plan && amt != null) pct = Math.round(amt / plan * 100);
+    if (pct > 500) { err.textContent = `줄 양(${amtTxt(plan, u)})보다 너무 많아요. 숫자를 확인해 주세요.`; fAmt.focus(); return; }
+    saveBtn.disabled = true;
+    closeSheet();
+    await markMeal(k, d, pct, amt != null ? r1(amt) : null, fMemo.value.trim());
+  }},
+    h("p", {class:"info"}, plan ? `${d.t} · 줄 양 ${amtTxt(plan, u)}` : `${d.t} · 줄 양을 정해 두지 않아 비율로만 기록해요`),
+    h("div", {class:"field"}, h("span", {class:"lab"}, "얼마나 먹었나요"), segEl),
+    h("div", {class:"field"}, h("label", {for:"f-eat-amt"}, `먹은 양 (${u})${plan ? " — 직접 넣으면 비율이 맞춰져요" : ""}`), fAmt),
+    h("div", {class:"field"}, h("label", {for:"f-eat-memo"}, "메모"), fMemo),
+    err,
+    h("div", {class:"sheet-foot"},
+      d.e ? h("button", {class:"btn text", type:"button", onclick:() => { closeSheet(); markMeal(k, d, null); }}, "기록 취소") : h("span"),
+      h("div", {class:"right"}, h("button", {class:"btn ghost", type:"button", onclick: closeSheet}, "닫기"), saveBtn)));
+  openSheet(`${f.name} 먹은 양`, form);
+}
+
+function openSnackSheet(k, x) {
+  const e0 = x?.e || {};
+  const err = h("p", {class:"err", role:"alert"});
+  const fName = h("input", {class:"inp", id:"f-snack-name", value: e0.name || "", placeholder:"예: 덴탈껌, 닭가슴살, 사료 더 줌", maxlength:"30", autocomplete:"off"});
+  const fAmt = h("input", {class:"inp", id:"f-snack-amt", type:"number", inputmode:"decimal", min:"0", step:"any", value: e0.amt ?? "", placeholder:"예: 20"});
+  const fUnit = h("select", {class:"inp", id:"f-snack-unit"}, UNITS.map(u => h("option", {value:u, selected: u === (e0.unit || "g") ? true : null}, u)));
+  const fTime = h("input", {class:"inp", type:"time", id:"f-snack-time", value: e0.at ? hhmm(e0.at) : hhmm(new Date().toISOString())});
+  const saveBtn = h("button", {class:"btn primary", type:"submit"}, x ? "저장" : "기록");
+  const key = x?.key || "x:" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  const form = h("form", {onsubmit: async ev => {
+    ev.preventDefault();
+    const name = fName.value.trim();
+    if (!name) { err.textContent = "무엇을 먹었는지 넣어 주세요."; fName.focus(); return; }
+    const amt = fAmt.value === "" ? null : Number(fAmt.value);
+    if (amt != null && !(amt >= 0 && amt <= 10000)) { err.textContent = "양은 숫자로 넣어 주세요."; fAmt.focus(); return; }
+    if (!S.myName) { askName(() => openSnackSheet(k, x)); return; }
+    const [hh, mm] = (fTime.value || "12:00").split(":").map(Number), at = parseKey(k); at.setHours(hh, mm, 0, 0);
+    saveBtn.disabled = true; closeSheet();
+    await setEntry(k, key, {s: "snack", name, amt, unit: fUnit.value, by: S.myName || null, at: at.toISOString()});
+    toast(x ? "저장했어요" : `${name} 기록했어요`);
+  }},
+    h("div", {class:"field"}, h("label", {for:"f-snack-name"}, "먹은 것"), fName),
+    h("div", {class:"row2"},
+      h("div", {class:"field"}, h("label", {for:"f-snack-amt"}, "양"), fAmt),
+      h("div", {class:"field"}, h("label", {for:"f-snack-unit"}, "단위"), fUnit)),
+    h("div", {class:"field"}, h("label", {for:"f-snack-time"}, "시간"), fTime),
+    err,
+    h("div", {class:"sheet-foot"},
+      x ? h("button", {class:"btn text", type:"button", onclick: async () => { const prev = x.e; closeSheet(); await setEntry(k, key, null); toast("간식 기록을 지웠어요", () => setEntry(k, key, prev)); }}, "지우기") : h("span"),
+      h("div", {class:"right"}, h("button", {class:"btn ghost", type:"button", onclick: closeSheet}, "닫기"), saveBtn)));
+  openSheet(x ? "간식 기록 고치기" : "간식·더 먹은 것", form);
+}
+
 /* ---------- 이 휴대폰을 쓰는 사람 ---------- */
 function askName(after) {
   const fName = h("input", {class:"inp", id:"f-me", value: S.myName, maxlength:"10", placeholder:"이름을 입력해 주세요", autocomplete:"off"});
@@ -858,7 +1178,7 @@ function openCalSheet(month) {
             h("span", {class:"dn"}, i + 1), h("span", {class:"dot " + dayStatus(dk, today)}));
         })),
       h("div", {class:"cal-foot"},
-        h("span", {class:"cal-key"}, h("i", {class:"dot done"}), "다 챙김", h("i", {class:"dot miss"}), "놓친 약"),
+        h("span", {class:"cal-key"}, h("i", {class:"dot done"}), "다 챙김", h("i", {class:"dot miss"}), "빠진 기록"),
         h("button", {class:"btn ghost", onclick:() => { S.day = today; S.wStart = null; closeSheet(); go("day"); }}, "오늘로")));
   };
   draw();
@@ -1450,7 +1770,7 @@ function toast(msg, undo) {
 }
 
 /* ---------- 화면 전환 ---------- */
-const HASH = {day:"today", meds:"meds", log:"log", sym:"symptoms"};
+const HASH = {day:"today", meds:"meds", food:"food", log:"log", sym:"symptoms"};
 function go(v) { S.view = v; S.symOpen = null; if (location.hash !== "#" + HASH[v]) history.replaceState(null, "", "#" + HASH[v]); render(); window.scrollTo(0, 0); }
 document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => { if (b.dataset.view === "day" && S.view === "day") { S.day = todayKey(); S.wStart = null; } go(b.dataset.view); }));
 function fromHash() {
@@ -1474,6 +1794,10 @@ function subscribe() {
     S.meds = snap.docs.map(d => ({...d.data(), id: d.id})).filter(m => m.name); sortMeds();
     S.gotMeds = true; S.mode = "shared"; settle(snap.metadata); render();
   }, onErr);
+  onSnapshot(collection(S.fs, S.base, "foods"), snap => {
+    S.foods = snap.docs.map(d => ({...d.data(), id: d.id})).filter(f => f.name); sortFoods();
+    render();
+  }, e => console.error(e));
   onSnapshot(query(collection(S.fs, S.base, "logs"), orderBy("date", "desc"), limit(150)), snap => {
     const L = {}; snap.docs.forEach(d => { const v = d.data(); L[v.date || d.id] = v; });
     S.logs = L; render();
