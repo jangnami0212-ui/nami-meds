@@ -312,6 +312,12 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .sym-hold{position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none;overflow:hidden;z-index:-1}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* 2026-12-12 디자인: 첫 화면(초대 링크) */
+.gate{display:grid;gap:10px}
+.gate h3,.gate p{margin:0}
+.gbadge{justify-self:start;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--accent-soft);color:var(--chip-fg)}
+.gsteps{margin:2px 0 4px;padding-left:20px;color:var(--muted);font-size:14px;line-height:1.7}
+.gopen{width:100%;min-height:48px;font-size:16px}
 </style>
 </head>
 <body>
@@ -689,9 +695,14 @@ function renderGate() {
   const root = $("#view-day"); root.replaceChildren();
   const inp = h("input", {class:"inp", id:"f-invite", placeholder:"초대 링크를 붙여넣어 주세요", autocomplete:"off"});
   const err = h("p", {class:"err", role:"alert"});
-  root.append(h("div", {class:"empty", style:"text-align:left"},
+  root.append(h("div", {class:"empty gate", style:"text-align:left"},
+    h("span", {class:"gbadge"}, "🔗 가족 초대 링크로 열려요"),
     h("h3", null, "가족 초대 링크로 열어 주세요"),
-    h("p", null, "나미의 투약 기록은 가족 초대 링크를 가진 사람만 볼 수 있어요. 받은 링크를 눌러 열거나, 아래에 붙여넣어 주세요."),
+    h("p", null, "나미의 약 먹을 시간과 기록을 가족이 함께 챙기는 수첩이에요. 기록은 초대 링크를 가진 가족만 볼 수 있어요."),
+    h("ol", {class:"gsteps"},
+      h("li", null, "가족에게 초대 링크를 받아요"),
+      h("li", null, "링크를 누르거나 아래 칸에 붙여넣어요"),
+      h("li", null, "한 번 열면 이 기기에서는 다음부터 바로 열려요")),
     h("form", {onsubmit: e => {
       e.preventDefault();
       const v = inp.value.trim();
@@ -699,7 +710,7 @@ function renderGate() {
       try { f = new URL(v).searchParams.get("f"); } catch (_) { f = v; }
       if (!f || !FID_RE.test(f)) { err.textContent = "링크가 올바르지 않아요. 받은 링크 전체를 붙여넣어 주세요."; return; }
       location.href = location.pathname + "?f=" + encodeURIComponent(f);
-    }}, h("div", {class:"field"}, inp), err, h("button", {class:"btn primary", type:"submit"}, "열기"))));
+    }}, h("div", {class:"field"}, inp), err, h("button", {class:"btn primary gopen", type:"submit"}, "열기"))));
   document.querySelector(".tabs").hidden = true;
 }
 
